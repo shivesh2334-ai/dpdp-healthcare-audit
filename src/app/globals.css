@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-950: #03071A;
+  --navy-900: #060D2B;
+  --navy-800: #0A1540;
+  --navy-700: #0F1F5C;
+  --saffron: #FF8F00;
+  --ashoka-blue: #000080;
+  --india-green: #138808;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--navy-950);
+  color: #E8EAF6;
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy-900); }
+::-webkit-scrollbar-thumb { background: #1E3A8A; border-radius: 3px; }
+
+.ashoka-wheel {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 25deg,
+    #000080 25deg 27deg,
+    transparent 27deg 51.4deg,
+    #000080 51.4deg 53.4deg,
+    transparent 53.4deg 77.1deg,
+    #000080 77.1deg 79.1deg,
+    transparent 79.1deg 102.8deg,
+    #000080 102.8deg 104.8deg,
+    transparent 104.8deg 128.5deg,
+    #000080 128.5deg 130.5deg,
+    transparent 130.5deg 154.2deg,
+    #000080 154.2deg 156.2deg,
+    transparent 156.2deg 179.9deg,
+    #000080 179.9deg 181.9deg,
+    transparent 181.9deg 205.7deg,
+    #000080 205.7deg 207.7deg,
+    transparent 207.7deg 231.4deg,
+    #000080 231.4deg 233.4deg,
+    transparent 233.4deg 257.1deg,
+    #000080 257.1deg 259.1deg,
+    transparent 259.1deg 282.8deg,
+    #000080 282.8deg 284.8deg,
+    transparent 284.8deg 308.5deg,
+    #000080 308.5deg 310.5deg,
+    transparent 310.5deg 334.2deg,
+    #000080 334.2deg 336.2deg,
+    transparent 336.2deg 360deg
+  );
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.glass-card {
+  background: rgba(10, 21, 64, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+}
+
+.tricolor-bar {
+  height: 3px;
+  background: linear-gradient(to right, #FF8F00 33.3%, #FFFFFF 33.3% 66.6%, #138808 66.6%);
+}
+
+.score-ring {
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-up { animation: fadeUp 0.5s ease-out forwards; }
+.animate-slide-in { animation: slideIn 0.4s ease-out forwards; }
+
+.status-not-started { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.4); color: #FCA5A5; }
+.status-partial { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.4); color: #FCD34D; }
+.status-implemented { background: rgba(99,102,241,0.15); border-color: rgba(99,102,241,0.4); color: #A5B4FC; }
+.status-verified { background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.4); color: #6EE7B7; }
+
+.penalty-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #FCA5A5;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
